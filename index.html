@@ -72,18 +72,29 @@
   .mini{border:1.5px solid var(--borda);background:#fff;color:var(--azul);font-weight:600;
         font-size:13px;padding:7px 12px;border-radius:9px;cursor:pointer;font-family:'Inter',sans-serif}
   .mini:hover{background:var(--cinza)}
+  .mini.ok{background:#1e9e5a;color:#fff;border-color:#1e9e5a}
   .hint{font-size:13px;color:#5a6b7c;margin:14px 0 0}
 
-  /* sumario */
-  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
-  .toc a{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--borda);
-         border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--tinta);font-weight:600}
-  .toc a:hover{border-color:var(--azul);text-decoration:none}
-  .toc a i{font-family:'Doto',monospace;color:var(--azul);font-style:normal}
+  /* abas */
+  .tabs{display:flex;gap:8px;margin:22px 0 4px;overflow-x:auto;padding:4px;
+        -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:#fff;
+       border:1.5px solid var(--borda);border-radius:999px;padding:9px 16px;
+       font-size:13.5px;color:var(--tinta);font-weight:600;cursor:pointer;
+       font-family:'Inter',sans-serif;white-space:nowrap;transition:.15s}
+  .tab i{font-family:'Doto',monospace;color:var(--azul);font-style:normal;font-weight:700}
+  .tab:hover{border-color:var(--azul)}
+  .tab.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .tab.active i{color:#cfe0fb}
+
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
   /* passos */
   .step{margin:16px 0;padding:22px 24px}
-  .steptop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .steptop{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
   .num{font-family:'Doto',monospace;font-weight:700;font-size:16px;color:#fff;
        background:var(--azul);border-radius:11px;min-width:40px;height:40px;
        display:inline-flex;align-items:center;justify-content:center}
@@ -94,20 +105,20 @@
   ol,ul{margin:0 0 12px;padding-left:22px}
   li{margin:7px 0}
 
-  /* print slot */
-  .printslot{border:2px dashed #c9d3e0;border-radius:14px;background:var(--cinza);
-             padding:22px 16px;text-align:center;margin:14px 0;color:#6b7a8c}
-  .printslot .pi{font-size:26px;display:block;margin-bottom:6px}
-  .printslot b{color:var(--tinta);display:block;font-family:'Chakra Petch',sans-serif;font-size:14.5px}
-  .printslot span{font-size:12.5px}
+  .grouptitle{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;
+              letter-spacing:1px;text-transform:uppercase;color:var(--azul);
+              margin:22px 0 2px;display:flex;align-items:center;gap:9px}
+  .grouptitle::after{content:"";flex:1;height:2px;border-radius:2px;
+              background:linear-gradient(90deg,var(--borda),transparent)}
+  .grouptitle:first-child{margin-top:4px}
 
   /* prompt */
   .promptcard{border:1.5px solid var(--borda);border-radius:14px;overflow:hidden;margin:14px 0}
-  .promptbar{display:flex;justify-content:space-between;align-items:center;
+  .promptbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
              background:var(--cinza);padding:9px 14px;border-bottom:1.5px solid var(--borda)}
   .plabel{font-family:'Doto',monospace;font-size:13px;font-weight:700;letter-spacing:1px;color:#46586b}
   .copybtn{background:var(--azul);color:#fff;border:none;border-radius:9px;cursor:pointer;
-           font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:7px 15px}
+           font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:7px 15px;white-space:nowrap}
   .copybtn:hover{filter:brightness(.95)}
   .copybtn.ok{background:#1e9e5a}
   pre.prompt{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;
@@ -118,10 +129,22 @@
   .check div:last-child{border-bottom:none}
   .check b{color:var(--azul)}
 
+  .faq{border:1.5px solid var(--borda);border-radius:14px;overflow:hidden;margin:12px 0}
+  .faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:600;
+               font-family:'Chakra Petch',sans-serif;font-size:15.5px;color:var(--tinta);
+               display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:'Doto',monospace;color:var(--azul);font-size:22px;line-height:1}
+  .faq[open] summary::after{content:"–"}
+  .faq[open] summary{border-bottom:1px solid var(--borda)}
+  .faq .ans{padding:14px 18px 16px;font-size:14.5px;color:#3a4a5c}
+  .faq .ans p{margin:0 0 8px}
+  .faq .ans p:last-child{margin:0}
+
   .nota{background:var(--cinza);border:1.5px solid var(--borda);border-left:5px solid var(--rosa);
         border-radius:12px;padding:12px 16px;font-size:14px;color:#3a4a5c;margin:12px 0}
 
-  .foot{margin-top:40px;padding:24px 26px}
+  .foot{margin-top:28px;padding:24px 26px}
   .footbars{display:flex;gap:6px;margin-bottom:12px}
   .footbars span{height:5px;width:40px;border-radius:3px}
   .footbars span:nth-child(1){background:var(--azul)}
@@ -162,151 +185,253 @@
         <button class="mini" onclick="copyCode(this)">Copiar código</button>
       </span>
     </div>
-    <p class="hint">O passo a passo pra ativar está logo ali embaixo, no primeiro passo.</p>
+    <p class="hint">O passo a passo pra ativar está na primeira aba, em Começar.</p>
   </div>
 
-  <!-- SUMARIO -->
-  <nav class="toc">
-    <a href="#p1"><i>01</i> Entrar e ativar o código</a>
-    <a href="#p2"><i>02</i> Ajustes opcionais</a>
-    <a href="#p3"><i>03</i> Sua primeira conversa</a>
-    <a href="#p4"><i>04</i> Ensinar o seu jeito</a>
-    <a href="#p5"><i>05</i> Como pedir bem</a>
-    <a href="#p6"><i>06</i> Sempre conferir</a>
-    <a href="#p7"><i>07</i> Ideias pro dia a dia</a>
-    <a href="#p8"><i>08</i> Se travar</a>
+  <!-- ABAS -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="comecar"><i>01</i> Começar</button>
+    <button class="tab" data-tab="prompts"><i>02</i> Prompts prontos</button>
+    <button class="tab" data-tab="pedir"><i>03</i> Como pedir bem</button>
+    <button class="tab" data-tab="seguranca"><i>04</i> Segurança</button>
+    <button class="tab" data-tab="duvidas"><i>05</i> Dúvidas comuns</button>
+    <button class="tab" data-tab="travar"><i>06</i> Se travar</button>
   </nav>
 
-  <!-- 1 -->
-  <section class="card step" id="p1">
-    <div class="steptop"><span class="num">01</span><h2>Entrar e ativar o código</h2></div>
-    <ol>
-      <li>Abra <a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a> no navegador, ou baixe o aplicativo oficial pelo próprio site.</li>
-      <li>Entre com a sua Conta Meta (a mesma do Instagram ou do Facebook) e faça a verificação de idade. O Muse é para maiores de 18 anos.</li>
-      <li>Quando ele pedir, escolha um nome pro seu agente. Dá pra mudar depois.</li>
-      <li>Ative o código <b>ADYYL1</b> em Configurações, na opção de resgatar código. O nome pode aparecer como "resgatar token" ou "resgatar código de convite", e no site costuma ficar em Configurações, Geral, Uso. Lembre do prazo de 48 horas.</li>
-    </ol>
-    <div class="nota">Faça o login sempre na tela oficial do serviço. Nunca escreva a sua senha dentro da conversa com o Muse.</div>
-  </section>
+  <!-- ABA 1 · COMEÇAR -->
+  <div class="panel active" data-panel="comecar">
+    <section class="card step">
+      <div class="steptop"><span class="num">01</span><h2>Entrar e ativar o código</h2></div>
+      <ol>
+        <li>Abra <a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a> no navegador, ou baixe o aplicativo oficial pelo próprio site.</li>
+        <li>Entre com a sua Conta Meta (a mesma do Instagram ou do Facebook) e faça a verificação de idade. O Muse é para maiores de 18 anos.</li>
+        <li>Quando ele pedir, escolha um nome pro seu agente. Dá pra mudar depois.</li>
+        <li>Ative o código <b>ADYYL1</b> em Configurações, na opção de resgatar código. O nome pode aparecer como "resgatar token" ou "resgatar código de convite", e no site costuma ficar em Configurações, Geral, Uso. Lembre do prazo de 48 horas.</li>
+      </ol>
+      <div class="nota">Faça o login sempre na tela oficial do serviço. Nunca escreva a sua senha dentro da conversa com o Muse.</div>
+    </section>
 
-  <!-- 2 -->
-  <section class="card step" id="p2">
-    <div class="steptop"><span class="num">02</span><h2>Ajustes opcionais</h2><span class="opt">faça quando quiser</span></div>
-    <p><b>Usar pelo WhatsApp:</b> no aplicativo do Muse, abra Configurações, depois Canais de mensagens, e toque no link pra conectar o seu WhatsApp. Precisa já ter o seu agente criado, o WhatsApp atualizado, e fazer isso pelo seu celular principal. O Muse só enxerga a conversa que você tem com ele, e não as suas outras conversas.</p>
-    <p><b>Ligar os conectores:</b> em Configurações, Conectores, você liga serviços como e-mail, agenda e lojas, um por um. Comece com um ou dois, os que você mais usa.</p>
-    <div class="nota">Deixe o Muse no modo de pedir a sua confirmação antes de agir. Assim, nada é enviado ou comprado sem você conferir.</div>
-  </section>
+    <section class="card step">
+      <div class="steptop"><span class="num">02</span><h2>Ajustes opcionais</h2><span class="opt">faça quando quiser</span></div>
+      <p><b>Usar pelo WhatsApp:</b> no aplicativo do Muse, abra Configurações, depois Canais de mensagens, e toque no link pra conectar o seu WhatsApp. Precisa já ter o seu agente criado, o WhatsApp atualizado, e fazer isso pelo seu celular principal. O Muse só enxerga a conversa que você tem com ele, e não as suas outras conversas.</p>
+      <p><b>Ligar os conectores:</b> em Configurações, Conectores, você liga serviços como e-mail, agenda e lojas, um por um. Comece com um ou dois, os que você mais usa.</p>
+      <div class="nota">Deixe o Muse no modo de pedir a sua confirmação antes de agir. Assim, nada é enviado ou comprado sem você conferir.</div>
+    </section>
+  </div>
 
-  <!-- 3 -->
-  <section class="card step" id="p3">
-    <div class="steptop"><span class="num">03</span><h2>Sua primeira conversa</h2></div>
-    <p>Vamos começar com uma tarefa que mostra na hora o que o Muse faz: uma análise do seu perfil do Instagram. Copie o prompt, cole numa conversa nova, e o próprio Muse vai te perguntar o que precisar.</p>
-    <div class="promptcard">
-      <div class="promptbar"><span class="plabel">PROMPT · ANALISAR MEU PERFIL</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
-      <pre class="prompt">Quero que você analise o meu perfil público do Instagram.
+  <!-- ABA 2 · PROMPTS -->
+  <div class="panel" data-panel="prompts">
+    <section class="card step">
+      <div class="steptop"><h2>Prompts prontos pra copiar</h2></div>
+      <p>É só copiar e colar numa conversa nova. Todos são feitos pra que o próprio Muse te pergunte os detalhes que faltam, então você não precisa preencher nada antes. Responde ali mesmo que ele continua.</p>
+
+      <div class="grouptitle">Para começar</div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">ANALISAR MEU PERFIL</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero que você analise o meu perfil público do Instagram.
 
 Primeiro, me pergunte o link do meu perfil e, em uma frase, o que eu faço e com quem eu falo.
 
 Depois, leia a minha bio e as publicações que conseguir abrir e me explique, em linguagem simples, o que uma pessoa entende sobre o meu trabalho quando chega no perfil.
 
 No fim, me dê uma sugestão de bio nova e três ideias de conteúdo. Entregue tudo como rascunho, pra eu revisar.</pre>
-    </div>
-    <p>Se o Muse não conseguir abrir o seu perfil, cole a sua bio e algumas legendas na conversa e peça a mesma análise.</p>
-  </section>
+      </div>
 
-  <!-- 4 -->
-  <section class="card step" id="p4">
-    <div class="steptop"><span class="num">04</span><h2>Ensinar o seu jeito de escrever</h2></div>
-    <p>Lembra do material de tom de voz que você montou no dever de casa? É ele que entra aqui. Quando o Muse conhece o seu jeito, tudo que ele escreve sai com a sua voz, e não com cara de robô.</p>
-    <div class="promptcard">
-      <div class="promptbar"><span class="plabel">PROMPT · MEU TOM DE VOZ</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
-      <pre class="prompt">Quero te ensinar a escrever do meu jeito, pra tudo que você criar pra mim sair com a minha voz.
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">ENSINAR O MEU TOM DE VOZ</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero te ensinar a escrever do meu jeito, pra tudo que você criar pra mim sair com a minha voz.
 
 Me peça pra colar aqui o meu material de tom de voz (eu montei um no meu dever de casa).
 
 Quando eu colar, use esse tom em tudo que escrever pra mim: as mesmas palavras, o mesmo ritmo e a mesma simplicidade.
 
 Pra testar, me mostre uma amostra curta de 4 linhas e me pergunte se ficou com a minha cara. Se eu ajustar algo, guarde pras próximas.</pre>
-    </div>
-    <div class="nota">Guarde esse material à mão. Toda vez que abrir uma conversa nova pra criar conteúdo, você cola o seu tom de voz de novo no começo.</div>
-  </section>
+      </div>
+      <div class="nota">Guarde o seu material de tom de voz à mão. Toda vez que abrir uma conversa nova pra criar conteúdo, você cola ele de novo no começo.</div>
 
-  <!-- 5 -->
-  <section class="card step" id="p5">
-    <div class="steptop"><span class="num">05</span><h2>Como pedir bem</h2></div>
-    <p>Um bom resultado começa num bom pedido. Sempre que for pedir algo, inclua estas quatro partes:</p>
-    <ul>
-      <li><b>O resultado</b> que você quer (por exemplo: um resumo, três ideias, uma resposta pronta).</li>
-      <li><b>O material</b> que ele pode usar (um link, um texto que você cola, uma conversa).</li>
-      <li><b>O formato</b> de como você quer receber (uma lista, uma tabela, um rascunho curto).</li>
-      <li><b>O que fica com você</b> (nada é enviado ou comprado sem a sua aprovação).</li>
-    </ul>
-    <p>Duas coisas que ajudam sempre: peça como rascunho, e peça pra ele dizer de onde tirou cada informação.</p>
-  </section>
+      <div class="grouptitle">Conteúdo</div>
 
-  <!-- 6 -->
-  <section class="card step" id="p6">
-    <div class="steptop"><span class="num">06</span><h2>Sempre conferir</h2></div>
-    <p>O Muse ajuda muito, e quem decide é você. Antes de usar uma resposta pra valer:</p>
-    <div class="check">
-      <div><b>Confira a fonte.</b> Abra os links e veja se os números, datas e horários estão certos.</div>
-      <div><b>Aprove antes.</b> Compra e e-mail só acontecem com a sua confirmação. Deixe isso claro no pedido.</div>
-      <div><b>A senha é sua.</b> Faça login na tela oficial do serviço e nunca escreva senha ou código na conversa.</div>
-      <div><b>Dê só o acesso necessário.</b> Libere para a tarefa o que ela precisa, e tire o acesso quando terminar.</div>
-    </div>
-  </section>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">IDEIAS DE CONTEÚDO</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero ideias de conteúdo pro meu Instagram.
 
-  <!-- 7 -->
-  <section class="card step" id="p7">
-    <div class="steptop"><span class="num">07</span><h2>Ideias pro dia a dia</h2></div>
-    <p>Quatro prompts prontos pra usar na vida real. É só copiar e colar, que o Muse te pergunta os detalhes na hora e você responde ali.</p>
+Me pergunte o meu tema, pra quem eu falo e quantas ideias eu quero.
 
-    <div class="promptcard">
-      <div class="promptbar"><span class="plabel">PROMPT · COMPARAR PREÇOS</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
-      <pre class="prompt">Quero comparar preços de um produto antes de comprar.
+Depois, me dê cada ideia com o formato sugerido (Reels, carrossel ou Stories), um gancho de abertura e uma chamada pro fim. Deixe tudo em rascunho, pra eu escolher.</pre>
+      </div>
 
-Me pergunte qual é o produto, quanto eu quero gastar e o meu CEP.
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">ESCREVER UMA LEGENDA</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero escrever uma legenda pro meu post.
 
-Depois, me mostre 3 opções em lojas confiáveis, cada uma com o preço total, o frete, o prazo de entrega e o link, e me diga qual tem o melhor custo total. Não compre nada, a decisão fica comigo.</pre>
-    </div>
+Me pergunte sobre o que é o post e qual é o objetivo dele. Se eu já te ensinei o meu tom de voz, use o meu tom.
 
-    <div class="promptcard">
-      <div class="promptbar"><span class="plabel">PROMPT · PLANEJAR UMA VIAGEM</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
-      <pre class="prompt">Quero planejar uma viagem curta.
+Depois, me entregue duas opções de legenda, uma mais curta e uma mais completa, cada uma com uma chamada no fim.</pre>
+      </div>
 
-Me pergunte a cidade e as datas.
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">ROTEIRO DE REELS OU CARROSSEL</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero transformar uma ideia num roteiro.
 
-Depois, monte um roteiro de 2 dias com o que fazer de manhã, de tarde e de noite, como ir de um lugar ao outro e um custo estimado por dia. Confirme os horários nos sites oficiais e deixe qualquer reserva pra minha aprovação.</pre>
-    </div>
+Me pergunte qual é a ideia e se é pra Reels ou pra carrossel.
 
-    <div class="promptcard">
-      <div class="promptbar"><span class="plabel">PROMPT · RESUMIR UM TEXTO</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
-      <pre class="prompt">Quero que você resuma um conteúdo pra mim.
+Depois, monte o roteiro em três partes (gancho, desenvolvimento e fechamento) com o texto de cada parte. Deixe em rascunho, pra eu ajustar.</pre>
+      </div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">RESPONDER UMA MENSAGEM</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero responder uma mensagem que recebi.
+
+Me peça pra colar a mensagem e me pergunte, em uma frase, o que eu quero responder.
+
+Depois, me dê duas respostas curtas e gentis, no meu tom, e deixe pra eu enviar.</pre>
+      </div>
+
+      <div class="grouptitle">Dia a dia</div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">RESUMIR UM TEXTO</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero que você resuma um conteúdo pra mim.
 
 Me peça pra colar o texto ou o link.
 
 Depois, resuma em 5 tópicos curtos e simples, me diga as 3 informações mais importantes e se ficou alguma dúvida que o conteúdo não responde.</pre>
-    </div>
+      </div>
 
-    <div class="promptcard">
-      <div class="promptbar"><span class="plabel">PROMPT · PEDIR UM LEMBRETE</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
-      <pre class="prompt">Quero criar um lembrete.
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">ORGANIZAR A MINHA SEMANA</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero organizar a minha semana.
+
+Me pergunte quais tarefas e compromissos eu tenho e o que é mais importante.
+
+Depois, monte um plano simples por dia, com no máximo três prioridades em cada dia. Me mostre como uma lista.</pre>
+      </div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">ENTENDER UM ASSUNTO NOVO</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero entender um assunto que é novo pra mim.
+
+Me pergunte qual é o assunto e o meu nível (nunca vi, já ouvi falar, ou já sei um pouco).
+
+Depois, me explique em linguagem simples, com um exemplo do dia a dia, e no fim me faça uma pergunta pra ver se eu entendi.</pre>
+      </div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PEDIR UM LEMBRETE</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero criar um lembrete.
 
 Me pergunte do que é o lembrete, o dia e a hora.
 
 Depois, confirme comigo a data e a hora que você entendeu e me diga onde eu acompanho esse lembrete.</pre>
-    </div>
-  </section>
+      </div>
 
-  <!-- 8 -->
-  <section class="card step" id="p8">
-    <div class="steptop"><span class="num">08</span><h2>Se travar</h2></div>
-    <div class="check">
-      <div><b>A resposta veio genérica?</b> Dê um exemplo seu, diga pra quem é e em que canal, e peça de novo.</div>
-      <div><b>Ele não conseguiu abrir um link ou uma conta?</b> Cole você mesma o texto ou os dados na conversa e peça a mesma coisa.</div>
-      <div><b>Ele disse que vai te lembrar de algo?</b> Peça pra confirmar a data e a hora, e teste com um lembrete pra daqui a pouco.</div>
-    </div>
-  </section>
+      <div class="grouptitle">Vida pessoal</div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">COMPARAR PREÇOS</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero comparar preços de um produto antes de comprar.
+
+Me pergunte qual é o produto, quanto eu quero gastar e o meu CEP.
+
+Depois, me mostre 3 opções em lojas confiáveis, cada uma com o preço total, o frete, o prazo de entrega e o link, e me diga qual tem o melhor custo total. Não compre nada, a decisão fica comigo.</pre>
+      </div>
+
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PLANEJAR UMA VIAGEM</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+        <pre class="prompt">Quero planejar uma viagem curta.
+
+Me pergunte a cidade e as datas.
+
+Depois, monte um roteiro de 2 dias com o que fazer de manhã, de tarde e de noite, como ir de um lugar ao outro e um custo estimado por dia. Confirme os horários nos sites oficiais e deixe qualquer reserva pra minha aprovação.</pre>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 3 · COMO PEDIR BEM -->
+  <div class="panel" data-panel="pedir">
+    <section class="card step">
+      <div class="steptop"><h2>Como pedir bem</h2></div>
+      <p>Um bom resultado começa num bom pedido. Sempre que for pedir algo, inclua estas quatro partes:</p>
+      <ul>
+        <li><b>O resultado</b> que você quer (por exemplo: um resumo, três ideias, uma resposta pronta).</li>
+        <li><b>O material</b> que ele pode usar (um link, um texto que você cola, uma conversa).</li>
+        <li><b>O formato</b> de como você quer receber (uma lista, uma tabela, um rascunho curto).</li>
+        <li><b>O que fica com você</b> (nada é enviado ou comprado sem a sua aprovação).</li>
+      </ul>
+      <p>Duas coisas que ajudam sempre: peça como rascunho, e peça pra ele dizer de onde tirou cada informação.</p>
+      <div class="nota">Se a resposta não veio do jeito que você queria, não comece de novo do zero. Diga o que mudar e peça pra ele ajustar a mesma resposta.</div>
+    </section>
+  </div>
+
+  <!-- ABA 4 · SEGURANÇA -->
+  <div class="panel" data-panel="seguranca">
+    <section class="card step">
+      <div class="steptop"><h2>Sempre conferir</h2></div>
+      <p>O Muse ajuda muito, e quem decide é você. Antes de usar uma resposta pra valer:</p>
+      <div class="check">
+        <div><b>Confira a fonte.</b> Abra os links e veja se os números, datas e horários estão certos.</div>
+        <div><b>Aprove antes.</b> Compra e e-mail só acontecem com a sua confirmação. Deixe isso claro no pedido.</div>
+        <div><b>A senha é sua.</b> Faça login na tela oficial do serviço e nunca escreva senha ou código na conversa.</div>
+        <div><b>Dê só o acesso necessário.</b> Libere para a tarefa o que ela precisa, e tire o acesso quando terminar.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 5 · DÚVIDAS COMUNS -->
+  <div class="panel" data-panel="duvidas">
+    <section class="card step">
+      <div class="steptop"><h2>Dúvidas comuns</h2></div>
+
+      <details class="faq">
+        <summary>É grátis?</summary>
+        <div class="ans"><p>Tem uma versão gratuita que dá conta da maioria das coisas, e tem planos pagos pra quem usa mais. Com o código ADYYL1 você começa com 1 bilhão de tokens, que é bastante pra experimentar com calma.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>Funciona em português?</summary>
+        <div class="ans"><p>Funciona. Você conversa em português normal, do mesmo jeito que escreveria pra uma pessoa.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>Dá pra usar no celular?</summary>
+        <div class="ans"><p>Dá. Você usa pelo aplicativo (iPhone e Android), pelo site muse.ai no navegador, e também pelo WhatsApp depois de conectar. Escolha o que for mais prático pra você.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>Preciso saber de tecnologia?</summary>
+        <div class="ans"><p>Não. Se você sabe mandar uma mensagem no WhatsApp, você já sabe usar o Muse. É só escrever o que você quer, e os prompts prontos aqui do guia já te dão um começo.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>E os meus dados, estão seguros?</summary>
+        <div class="ans"><p>Você escolhe o que o Muse pode acessar, e liga os conectores um por um. Compra e e-mail só acontecem com a sua aprovação quando você deixa esse modo ligado.</p><p>Faça login sempre na tela oficial e nunca escreva a sua senha dentro da conversa.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>Tem idade mínima?</summary>
+        <div class="ans"><p>Tem. O Muse é para maiores de 18 anos, e ele faz uma verificação de idade quando você entra.</p></div>
+      </details>
+
+      <details class="faq">
+        <summary>O que são tokens?</summary>
+        <div class="ans"><p>É a forma como o Muse mede o uso. Cada conversa e cada tarefa gasta um tanto de tokens. Com o código você começa com 1 bilhão deles, então pode usar bastante sem se preocupar no começo.</p></div>
+      </details>
+    </section>
+  </div>
+
+  <!-- ABA 6 · SE TRAVAR -->
+  <div class="panel" data-panel="travar">
+    <section class="card step">
+      <div class="steptop"><h2>Se travar</h2></div>
+      <div class="check">
+        <div><b>A resposta veio genérica?</b> Dê um exemplo seu, diga pra quem é e em que canal, e peça de novo.</div>
+        <div><b>Ele não conseguiu abrir um link ou uma conta?</b> Cole você mesma o texto ou os dados na conversa e peça a mesma coisa.</div>
+        <div><b>Ele disse que vai te lembrar de algo?</b> Peça pra confirmar a data e a hora, e teste com um lembrete pra daqui a pouco.</div>
+        <div><b>A resposta ficou grande demais?</b> Peça pra resumir em poucos tópicos, ou pra te mostrar só a parte mais importante primeiro.</div>
+      </div>
+    </section>
+  </div>
 
   <!-- RODAPE -->
   <div class="card foot">
@@ -333,6 +458,17 @@ Depois, confirme comigo a data e a hora que você entendeu e me diga onde eu aco
     navigator.clipboard.writeText(document.getElementById('codigo').textContent.trim())
       .then(()=>flash(btn,'Copiado ✓'));
   }
+  // abas
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      const alvo = tab.dataset.tab;
+      tabs.forEach(t=>t.classList.toggle('active', t===tab));
+      panels.forEach(p=>p.classList.toggle('active', p.dataset.panel===alvo));
+      document.getElementById('tabs').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
 </script>
 </body>
 </html>
